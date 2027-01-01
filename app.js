@@ -2,6 +2,8 @@
    Friend's name comes from the end of the link: …#maya or …#maya-and-tom */
 const WORDS = {
   title: 'Happy New Year!',
+  // shown when Qwerty wakes up
+  meet: "Meet Qwerty, Ina's beloved pet African pygmy hedgehog. He'll be your host.",
   // the opening: how much of the postcard is written (0-2), what Ina says (wish), what Qwerty types ("<" is a backspace), and the button
   post: [
     { screen: 0, wish: "Hi, it's Ina! It may or may not have been a while, but I wanted to say hello and send you something that might make you smile.", say: 'i licked the stamp. it was not a snack', button: 'Hello!' },
@@ -621,7 +623,7 @@ async function build(T, gl) {
       // wake up
       sayRun++; button(); $('top').classList.add('off'); byId.Z.down = 0; Snd.sneeze(); await wait(.22); live(); qs.awake = true; fm.material.uniforms.map.value = tQ; qs.sq = 1; shake = .5; burst(Q.position.clone().add(V(0, 1.1, 1)), 0xffe2a8, 70, 4, .2);
       tw(.5, t => { Q.position.y = topOf(byId.Z, .26).y + Math.sin(t * Math.PI) * .9; }, E.out); await wait(.7); live();
-      phase = 'intro'; const hr = new Date().getHours(); say(`good ${hr >= 5 && hr < 12 ? 'mornign<<<ing' : hr >= 12 && hr < 17 ? 'aftrenoon<<<<<<ernoon' : 'evenign<<<ing'}${friend ? ' ' + friend.toLowerCase() : ''}. you have post. it is from my human`); button('Open it', 'w'); await expect('*', u => u.q); live();
+      phase = 'intro'; $('wish').textContent = WORDS.meet; const hr = new Date().getHours(); say(`good ${hr >= 5 && hr < 12 ? 'mornign<<<ing' : hr >= 12 && hr < 17 ? 'aftrenoon<<<<<<ernoon' : 'evenign<<<ing'}${friend ? ' ' + friend.toLowerCase() : ''}. you have post. it is from my human`); button('Open it', 'w'); await expect('*', u => u.q); live();
       // the postcard
       const px = -3.1, ph = sets.post, W1 = WORDS.post; tw(1.2, t => sky.material.uniforms.alt.value = lerp(.04, .1, t)); look({ p: V(px + .1, 2.55, 0), w: 5.5, h: 6.5, el: .15 }, 2.6); rollTo(seat(2, px + (innerWidth > innerHeight * 1.2 ? 2.6 : 1.75)), 1, .7, .72);
       for (let i = 0; i < W1.length; i++) { const b = W1[i]; if (i) { ph.mode = b.screen; ph.mt = 0; ph.wob = .8; Snd.box(76, 0, .16); Snd.box(83, .08, .16); } $('wish').textContent = b.wish; say(b.say); button(); if (!i) await pop(ph, [px, .12, -1.35]); live(); await wait(.8); live(); button(b.button, 'w'); await expect('*'); live(); }
